@@ -1,0 +1,336 @@
+/* =====================================================
+   AC-portfolio — Global Styles
+   Dark game/fandom aesthetic (pokecommunity + mihoyo vibe)
+   ===================================================== */
+
+/* --- Fonts --- */
+/* Rajdhani: headings (game UI feel)
+   Inter: body copy (clean, readable)
+   JetBrains Mono: code/tech labels */
+
+/* --- Color tokens --- */
+:root {
+  /* Core dark palette */
+  --bg-base: #0d0e14;          /* near-black with a hint of blue */
+  --bg-surface: #14161f;       /* card / section backgrounds */
+  --bg-elevated: #1c1f2e;      /* elevated card, hover states */
+  --bg-border: #2a2d3e;        /* subtle borders */
+
+  /* Accent — electric blue/cyan (mihoyo UI energy) */
+  --accent-primary: #5bc8f5;   /* main highlight */
+  --accent-glow: #3aaee0;      /* darker version for gradients */
+  --accent-deep: #1a6fa3;      /* deep glow background */
+
+  /* Secondary accent — warm gold (pokecommunity header energy) */
+  --accent-gold: #f0c040;
+  --accent-gold-dim: #b8902e;
+
+  /* Text */
+  --text-primary: #e8eaf0;
+  --text-secondary: #9aa0b8;
+  --text-muted: #5a607a;
+  --text-accent: var(--accent-primary);
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #0d0e14 0%, #0f1528 50%, #12101e 100%);
+  --gradient-card: linear-gradient(145deg, #14161f, #1c1f2e);
+  --gradient-accent: linear-gradient(90deg, var(--accent-glow), var(--accent-primary));
+
+  /* Glow effects */
+  --glow-primary: 0 0 20px rgba(91, 200, 245, 0.25);
+  --glow-primary-strong: 0 0 40px rgba(91, 200, 245, 0.4);
+  --glow-gold: 0 0 20px rgba(240, 192, 64, 0.3);
+
+  /* Spacing */
+  --section-gap: 6rem;
+  --content-max: 1100px;
+
+  /* Borders */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+}
+
+/* --- Reset & base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle scanline texture on body for depth */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.012) 2px,
+    rgba(255, 255, 255, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+#__nuxt {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+
+p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: #fff;
+}
+
+code, .mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: var(--accent-primary);
+  background: rgba(91, 200, 245, 0.08);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+/* --- Layout helpers --- */
+.container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: var(--section-gap) 0;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  margin-bottom: 1rem;
+}
+
+.section-title span {
+  color: var(--accent-primary);
+}
+
+/* --- Divider --- */
+.accent-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-accent);
+  border-radius: 2px;
+  margin: 1rem 0 2.5rem;
+  box-shadow: var(--glow-primary);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--gradient-accent);
+  color: #fff;
+  box-shadow: var(--glow-primary);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--glow-primary-strong);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-primary);
+  border: 1.5px solid var(--accent-primary);
+}
+
+.btn-outline:hover {
+  background: rgba(91, 200, 245, 0.08);
+  box-shadow: var(--glow-primary);
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+/* --- Cards --- */
+.card {
+  background: var(--gradient-card);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 8px 32px rgba(255, 255, 255, 0.07),
+    0 2px 8px rgba(255, 255, 255, 0.05),
+    var(--glow-primary);
+  transform: translateY(-4px);
+}
+
+/* --- Lined card — animated growing corner/border lines on hover --- */
+/* Wrap content in .card--lined for the effect */
+.card--lined {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Four pseudo-line elements via a single ::before + ::after trick using
+   a CSS-only approach: we draw top+left on ::before, bottom+right on ::after */
+.card--lined::before,
+.card--lined::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  opacity: 0;
+}
+
+/* Top + left border lines */
+.card--lined::before {
+  border-top: 1.5px solid var(--accent-primary);
+  border-left: 1.5px solid var(--accent-primary);
+  clip-path: inset(0 100% 100% 0);
+  transition: clip-path 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.1s;
+  opacity: 1;
+}
+
+/* Bottom + right border lines */
+.card--lined::after {
+  border-bottom: 1.5px solid var(--accent-gold);
+  border-right: 1.5px solid var(--accent-gold);
+  clip-path: inset(100% 0 0 100%);
+  transition: clip-path 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.05s, opacity 0.1s;
+  opacity: 1;
+}
+
+.card--lined:hover::before {
+  clip-path: inset(0 0% 0% 0);
+}
+
+.card--lined:hover::after {
+  clip-path: inset(0% 0 0 0%);
+}
+
+/* --- Tag chips --- */
+.tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  background: rgba(91, 200, 245, 0.1);
+  border: 1px solid rgba(91, 200, 245, 0.2);
+  border-radius: 4px;
+  padding: 0.2em 0.6em;
+}
+
+.tag-gold {
+  color: var(--accent-gold);
+  background: rgba(240, 192, 64, 0.1);
+  border-color: rgba(240, 192, 64, 0.25);
+}
+
+/* --- Scrollbar styling --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-deep);
+}
+
+/* --- Selection --- */
+::selection {
+  background: rgba(91, 200, 245, 0.25);
+  color: #fff;
+}
+
+/* --- Utility --- */
+.text-accent { color: var(--accent-primary); }
+.text-gold { color: var(--accent-gold); }
+.text-muted { color: var(--text-muted); }
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-1 { gap: 0.5rem; }
+.gap-2 { gap: 1rem; }
+.gap-3 { gap: 1.5rem; }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  :root {
+    --section-gap: 4rem;
+  }
+}
