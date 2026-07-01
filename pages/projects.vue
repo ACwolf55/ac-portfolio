@@ -68,6 +68,16 @@
               <a href="https://github.com/ACwolf55" target="_blank" class="btn btn-outline">GitHub ↗</a>
             </div>
           </div>
+          <div class="feature-shots">
+            <figure>
+              <img src="/pkm-home.png" alt="Building a Pokémon team with live PokéAPI data" />
+              <figcaption>// building a team — live PokéAPI fetch</figcaption>
+            </figure>
+            <figure>
+              <img src="/pkm-saved-team.png" alt="Saved Pokémon team showing top stats" />
+              <figcaption>// saved team — top stats</figcaption>
+            </figure>
+          </div>
         </div>
 
         <!-- Dawg Sports -->
@@ -88,8 +98,15 @@
               <span class="tag">CSS</span>
             </div>
             <div class="feature-links">
+              <a href="https://dawg-sports-vue.vercel.app/" target="_blank" class="btn btn-primary">Live Site ↗</a>
               <a href="https://github.com/ACwolf55" target="_blank" class="btn btn-outline">GitHub ↗</a>
             </div>
+          </div>
+          <div class="feature-shots">
+            <figure>
+              <img src="/dawg-sports-2026.png" alt="Dawg Sports home — NFL power rankings, top dawgs, dawg watch" />
+              <figcaption>// home — live rankings, top dawgs, dawg watch</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -112,6 +129,16 @@
             <div class="feature-links">
               <a href="https://github.com/ACwolf55" target="_blank" class="btn btn-outline">GitHub ↗</a>
             </div>
+          </div>
+          <div class="feature-shots">
+            <figure>
+              <img src="/ssb-home.png" alt="SSB League home page with tournaments" />
+              <figcaption>// home — tournaments overview</figcaption>
+            </figure>
+            <figure>
+              <img src="/ssb-profile.png" alt="SSB League player profile page" />
+              <figcaption>// player profile</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -237,6 +264,41 @@ useHead({ title: 'Projects | Alexander Crowe' })
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+/* ===== Screenshot gallery ===== */
+.feature-shots {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+  max-width: 780px;
+}
+
+.feature-shots figure {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+.feature-shots img {
+  width: 100%;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--bg-border);
+  display: block;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.feature-shots img:hover {
+  border-color: var(--accent-deep);
+  transform: scale(1.01);
+}
+
+.feature-shots figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
 }
 
 /* ===== Secondary tier ===== */

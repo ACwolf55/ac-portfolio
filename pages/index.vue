@@ -47,6 +47,7 @@
 
           <!-- Project 1 — PKM Team Builder -->
           <div class="project-card card card--lined">
+            <img src="/pkm-home.png" alt="Pokémon Team Builder — building a team with live PokéAPI data" class="project-thumb" />
             <div class="project-card-header">
               <div class="project-icon">&#9733;</div>
               <div class="project-links">
@@ -79,9 +80,13 @@
 
           <!-- Project 2 — Dawg Sports -->
           <div class="project-card card card--lined">
+            <img src="/dawg-sports-2026.png" alt="Dawg Sports — NFL power rankings, top dawgs, and dawg watch" class="project-thumb" />
             <div class="project-card-header">
               <div class="project-icon">&#127944;</div>
               <div class="project-links">
+                <a href="https://dawg-sports-vue.vercel.app/" target="_blank" class="icon-link" title="Live site">
+                  &#8599;
+                </a>
                 <a href="https://github.com/ACwolf55" target="_blank" class="icon-link" title="GitHub">
                   &#60;/&#62;
                 </a>
@@ -101,6 +106,7 @@
 
           <!-- Project 3 — SSB League -->
           <div class="project-card card card--lined">
+            <img src="/ssb-home.png" alt="SSB League — home page with tournaments" class="project-thumb" />
             <div class="project-card-header">
               <div class="project-icon">&#9876;</div>
               <div class="project-links">
@@ -306,6 +312,21 @@ useHead({
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--bg-border);
+  display: block;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.project-card:hover .project-thumb {
+  border-color: var(--accent-deep);
+  transform: scale(1.01);
 }
 
 .project-card-header {
